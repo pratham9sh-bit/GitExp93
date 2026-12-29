@@ -1,0 +1,15 @@
+mkdir exp2_branching
+cd exp2_branching
+git init
+git checkout -B master
+echo "Initial content on master" > main_file.txt
+git add main_file.txt<br>git commit -m "Initial commit on master"
+git branch feature-branch
+git checkout feature-branch
+echo "New feature content" > feature.txt
+git add feature.txt
+git commit -m "Add feature.txt in feature-branch"
+git checkout master
+git merge feature-branch
+git log --oneline --graph
+ls
