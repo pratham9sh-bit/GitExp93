@@ -1,0 +1,8 @@
+mkdir exp1_basic_repo
+cd exp1_basic_repo
+git init
+touch sample.txt
+git add sample.txt
+git commit -m "Initial commit: Add sample.txt"
+git status
+git log --oneline
