@@ -1,0 +1,16 @@
+mkdir exp3_stashing
+cd exp3_stashing
+git init
+git checkout -B master
+echo "Base code for application" > app.txt
+git add app.txt
+git commit -m "Base commit: Add app.txt"
+git branch bugfix-branch
+echo "Work-in-progress draft code..." >> app.txt
+git status
+git stash
+git checkout bugfix-branch
+git checkout master
+git stash apply
+git status
+cat app.txt
