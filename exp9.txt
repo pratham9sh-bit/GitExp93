@@ -1,0 +1,11 @@
+mkdir exp9_view_commit
+cd exp9_view_commit
+git init
+git config user.name "Student Author"
+git config user.email "student@example.com"
+echo "Important project configuration data" > config.json
+git add config.json
+git commit -m "feat(config): add primary system configuration file"
+git log --oneline
+git show <commit-id>
+git show -s <commit-id>
