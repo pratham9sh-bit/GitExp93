@@ -1,0 +1,24 @@
+mkdir exp10_filter_history
+cd exp10_filter_history
+git init
+# Commit 1: By JohnDoe in 2024 (Before target window)
+GIT_AUTHOR_NAME="JohnDoe" GIT_AUTHOR_EMAIL="johndoe@example.com" \
+GIT_AUTHOR_DATE="2024-06-15T10:00:00" GIT_COMMITTER_DATE="2024-06-15T10:00:00" \
+git commit --allow-empty -m "JohnDoe commit in 2024"
+
+# Commit 2: By JohnDoe in March 2025 (Within target window)
+GIT_AUTHOR_NAME="JohnDoe" GIT_AUTHOR_EMAIL="johndoe@example.com" \
+GIT_AUTHOR_DATE="2025-03-20T11:00:00" GIT_COMMITTER_DATE="2025-03-20T11:00:00" \
+git commit --allow-empty -m "JohnDoe commit in March 2025"
+
+# Commit 3: By AnotherUser in July 2025 (Right author filter test)
+GIT_AUTHOR_NAME="AliceSmith" GIT_AUTHOR_EMAIL="alice@example.com" \
+GIT_AUTHOR_DATE="2025-07-10T14:30:00" GIT_COMMITTER_DATE="2025-07-10T14:30:00" \
+git commit --allow-empty -m "Alice commit in July 2025"
+
+# Commit 4: By JohnDoe in November 2025 (Within target window)
+GIT_AUTHOR_NAME="JohnDoe" GIT_AUTHOR_EMAIL="johndoe@example.com" \
+GIT_AUTHOR_DATE="2025-11-05T09:15:00" GIT_COMMITTER_DATE="2025-11-05T09:15:00" \
+git commit --allow-empty -m "JohnDoe commit in November 2025"
+git log --author="JohnDoe" --since="2025-01-01" --until="2025-12-31"
+git log --author="JohnDoe" --since="2025-01-01" --until="2025-12-31" --pretty=format:"%h - %an (%ad): %s" --date=short
