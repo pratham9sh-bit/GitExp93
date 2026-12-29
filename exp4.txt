@@ -1,0 +1,12 @@
+mkdir exp4_cloning
+cd exp4_cloning
+git clone https://github.com/octocat/Hello-World.git
+cd Hello-World
+git remote -v
+git log --oneline -5
+mkdir exp4_local_remote
+cd exp4_local_remote
+git init --bare central_remote.git
+git clone central_remote.git local_copy
+cd local_copy
+git remote -v
