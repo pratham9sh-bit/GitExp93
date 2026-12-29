@@ -1,0 +1,10 @@
+mkdir exp11_last_commits
+cd exp11_last_commits
+git init
+for i in {1..7}; do
+  echo "Log entry $i" > "file_$i.txt"
+  git add "file_$i.txt"
+  git commit -m "Commit number $i: Add file_$i.txt"
+done
+git log -n 5
+git log --oneline -5
