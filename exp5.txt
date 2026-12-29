@@ -1,0 +1,25 @@
+mkdir exp5_fetch_rebase
+cd exp5_fetch_rebase
+git init --bare central_remote.git
+git clone central_remote.git teammate_clone
+cd teammate_clone
+git checkout -B master
+echo "Initial shared content" > shared.txt
+git add shared.txt
+git commit -m "Initial commit on master"
+git push origin master
+cd ..
+git clone central_remote.git my_local_repo
+cd my_local_repo
+echo "My personal local work" >> local_work.txt
+git add local_work.txt
+git commit -m "Local commit: Add local_work.txt"
+cd ../teammate_clone
+echo "Teammate update from upstream" >> remote_update.txt
+git add remote_update.txt
+git commit -m "Upstream commit: Add remote_update.txt"
+git push origin master
+cd ../my_local_repo
+git fetch origin
+git rebase origin/master
+git log --oneline --graph
