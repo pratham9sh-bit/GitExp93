@@ -1,0 +1,16 @@
+mkdir exp12_revert_commit
+cd exp12_revert_commit
+git init
+echo "Stable production code" > app.js
+git add app.js
+git commit -m "feat: stable production code"
+echo "Unwanted buggy line" >> app.js
+git add app.js
+git commit -m "fix: faulty bug patch"
+echo "Subsequent unrelated feature" > feature.js
+git add feature.js
+git commit -m "feat: add unrelated feature"
+git log --oneline
+git revert abc123
+git log --oneline -n 3
+cat app.js
