@@ -1,0 +1,14 @@
+mkdir exp6_merge_custom_msg
+cd exp6_merge_custom_msg
+git init
+git checkout -B master
+echo "Project baseline structure" > index.html
+git add index.html
+git commit -m "Initial commit: Set up project structure"
+git checkout -b feature-branch
+echo "Adding user authentication module" > auth.js
+git add auth.js
+git commit -m "Feat: Add authentication module"
+git checkout master
+git merge feature-branch --no-ff -m "Merge branch 'feature-branch' into master: Integrated auth module"
+git log --oneline --graph -n 3
